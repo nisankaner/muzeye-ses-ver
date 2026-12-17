@@ -12,8 +12,20 @@
   if (location.hash && history.replaceState) {
     history.replaceState(null, "", location.pathname + location.search);
   }
+  /* Ziyaretçi sayfa yüklenirken kaydırmaya / dokunmaya başladıysa
+     onu geri en üste çekme. */
+  var ziyaretciHareketEtti = false;
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (olay) {
+    window.addEventListener(olay, function () { ziyaretciHareketEtti = true; }, { once: true, passive: true });
+  });
   function enUste() {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    if (ziyaretciHareketEtti) return;
+    /* Yumuşak kaydırmayı anlık kapat: sayfa açılırken kayarak gitmesin */
+    var kok = document.documentElement;
+    var eski = kok.style.scrollBehavior;
+    kok.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    kok.style.scrollBehavior = eski;
   }
   enUste();
   window.addEventListener("load", enUste);
@@ -53,7 +65,7 @@
 
     kutu.setAttribute("data-durum", "hazir");
     kutu.innerHTML =
-      '<button type="button" class="dinle__dugme" aria-pressed="false">' +
+      '<button type="button" class="dinle__dugme">' +
       '<span class="dinle__ikon">' + ikonlar + "</span>" +
       '<span class="dinle__yazi">Sesini dinle</span>' +
       '<span class="gizli">: ' + ad + "</span>" +
@@ -70,9 +82,9 @@
 
     function ayarla(yeni) {
       kutu.setAttribute("data-durum", yeni);
-      var caliyor = yeni === "caliyor";
-      dugme.setAttribute("aria-pressed", caliyor ? "true" : "false");
-      yazi.textContent = caliyor ? "Durdur" : "Sesini dinle";
+      /* Düğmenin adı durumu söyler ("Durdur" / "Sesini dinle"); ayrıca aria-pressed gerekmez */
+      yazi.textContent = yeni === "caliyor" ? "Durdur" : "Sesini dinle";
+      if (yeni === "hata") dugme.setAttribute("aria-disabled", "true");
     }
 
     function hazirla() {
@@ -152,6 +164,15 @@
       history.pushState(null, "", "#eser-" + no);
       hedef.scrollIntoView();
       hedef.querySelector("h2").focus({ preventScroll: true });
+    });
+
+    /* Üst çubuktaki "Eser bul" kutuya gidince imleç de oraya geçsin,
+       telefonda klavye açılsın */
+    document.querySelectorAll('a[href="#bul"]').forEach(function (bag) {
+      bag.addEventListener("click", function () {
+        /* tarayıcı bağlantıyı açtıktan sonra odakla, yoksa odak sıfırlanır */
+        setTimeout(function () { giris.focus({ preventScroll: true }); }, 0);
+      });
     });
 
     giris.addEventListener("input", function () {

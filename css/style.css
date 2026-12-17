@@ -453,6 +453,12 @@ a:hover { text-decoration-thickness: 2px; }
   cursor: pointer;
 }
 .dinle__dugme:hover { background: var(--vitrin-koyu); }
+/* Kaydı olmayan eser: düğme soluk, basılamaz görünür */
+.dinle[data-durum="hata"] .dinle__dugme {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.dinle[data-durum="hata"] .dinle__dugme:hover { background: transparent; }
 .dinle__ikon {
   display: grid;
   place-items: center;
@@ -566,6 +572,12 @@ a:hover { text-decoration-thickness: 2px; }
 }
 /* Sayfanın sonundaki içerik düğmenin altında kalmasın */
 .alt { padding-bottom: calc(var(--b-5) + 3rem); }
+
+/* ---------- Çok dar telefon (352px altı): müze adı tek satırda kalsın ---------- */
+@media (max-width: 22rem) {
+  .ust__ic { gap: var(--b-1); }
+  .ust__ad { font-size: 0.9375rem; white-space: nowrap; }
+}
 
 /* ---------- Büyük telefon ve tablet (480px ve üstü) ---------- */
 @media (min-width: 30rem) {
