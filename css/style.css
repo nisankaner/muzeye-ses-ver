@@ -224,7 +224,7 @@ a:hover { text-decoration-thickness: 2px; }
   align-items: flex-end;
   justify-content: center;
   gap: var(--b-2);
-  margin: 0 auto var(--b-5);
+  margin: 0 auto var(--b-3);
   max-width: 34rem;
 }
 .bul label {
@@ -273,16 +273,46 @@ a:hover { text-decoration-thickness: 2px; }
   column-gap: var(--b-5);
 }
 .liste li { break-inside: avoid; }
+.liste__ipucu {
+  margin-bottom: var(--b-3);
+  text-align: center;
+  color: var(--murekkep-2);
+}
+
+/* Her satır bir dokunma alanı: sağdaki ok "buradan gidilir" der,
+   dokununca / üzerine gelince zemin koyulaşır. */
 .liste a {
   display: grid;
-  grid-template-columns: 2.25rem 1fr;
-  align-items: baseline;
-  padding-block: 0.6rem;
+  grid-template-columns: 2.25rem 1fr auto;
+  align-items: center;
+  gap: var(--b-1);
+  min-height: 3.25rem; /* 52px */
+  padding: 0.5rem 0.75rem 0.5rem 0.5rem;
   border-bottom: 1px solid var(--cizgi);
   color: var(--murekkep);
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.12s ease;
 }
-.liste a:hover .liste__ad { text-decoration: underline; }
+.liste a::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.15rem;
+  border-top: 2px solid var(--ceviz);
+  border-right: 2px solid var(--ceviz);
+  transform: rotate(45deg);
+  transition: transform 0.12s ease;
+}
+.liste a:hover,
+.liste a:focus-visible {
+  background: var(--vitrin-koyu);
+}
+.liste a:hover::after { transform: translateX(3px) rotate(45deg); }
+.liste a:hover .liste__ad { text-decoration: underline; text-underline-offset: 0.2em; }
+.liste a:active {
+  background: #d2cec7;
+}
 .liste__no {
   font-variant-numeric: tabular-nums;
   color: var(--murekkep-2);
@@ -569,6 +599,9 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---------- Hareket azaltma ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .liste a,
+  .liste a::after { transition: none; }
+  .liste a:hover::after { transform: rotate(45deg); }
   .dinle[data-durum="caliyor"] .dinle__tel path {
     animation: none;
     transform: scaleY(0.4);
