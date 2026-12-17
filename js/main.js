@@ -1,4 +1,4 @@
-/* Müze'ye Ses Ver — oynatıcı ve "eser bul" formu */
+/* Müzeye Ses Ver — oynatıcı ve "eser bul" formu */
 (function () {
   "use strict";
   /* Sayfa script olmadan da okunur; script yalnız oynatıcıyı ve eser bulmayı ekler. */
