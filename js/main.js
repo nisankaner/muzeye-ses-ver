@@ -5,6 +5,19 @@
 
   var TOPLAM_ESER = document.querySelectorAll(".eser").length;
 
+  /* ---------- Açılışta en üstten başla ----------
+     Sayfa her açılışta (yenileme ve #eser-N içeren bağlantı dahil) kapaktan başlar:
+     tarayıcının kaldığı yeri hatırlaması kapatılır, adresteki # silinir. */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash && history.replaceState) {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+  function enUste() {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }
+  enUste();
+  window.addEventListener("load", enUste);
+
   /* ---------- Oynatıcı ---------- */
   var TEL_YOLU = "M0 10 Q 12.5 0 25 10 T 50 10 T 75 10 T 100 10";
 
