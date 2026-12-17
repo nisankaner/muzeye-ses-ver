@@ -490,6 +490,39 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .alt address { font-style: normal; line-height: 1.7; }
 
+/* ---------- Yukarı ok düğmesi: sağ altta, her yerden içindekilere döner ---------- */
+.eve-don {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;   /* 56px: başparmakla rahat basılır */
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--ceviz);
+  color: #fff;
+  box-shadow: 0 2px 6px rgb(28 26 23 / 0.25), 0 6px 18px rgb(28 26 23 / 0.18);
+}
+.eve-don:hover { background: #462c18; }
+.eve-don:focus-visible {
+  outline: 3px solid var(--murekkep);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+.eve-don svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Sayfanın sonundaki içerik düğmenin altında kalmasın */
+.alt { padding-bottom: calc(var(--b-5) + 3rem); }
+
 /* ---------- Büyük telefon ve tablet (480px ve üstü) ---------- */
 @media (min-width: 30rem) {
   .ust__ad { font-size: 1.125rem; }
