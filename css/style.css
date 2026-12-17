@@ -37,8 +37,15 @@
   --b-5: 4rem;
   --b-6: clamp(4rem, 3rem + 5vw, 8rem);
 
+  /* Görünür ekran boyu; telefonda adres çubuğu açıkken de doğru ölçülür */
+  --ekran: 100vh;
+
   --genislik: 76rem;
   --kenar: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+}
+
+@supports (height: 100svh) {
+  :root { --ekran: 100svh; }
 }
 
 /* ---------- Temel ---------- */
@@ -327,19 +334,26 @@ a:hover { text-decoration-thickness: 2px; }
 .eser {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--b-4);
+  gap: var(--b-3);
   align-items: start;
   padding-block: var(--b-6);
   border-top: 1px solid var(--cizgi);
+  /* Listeden gelince bölümün üst boşluğu atlanır: fotoğraf üst çubuğun
+     hemen altından başlar, yer çalgının adına kalır. */
+  scroll-margin-top: calc(1rem - var(--b-6));
 }
 
 .eser__foto {
   margin: 0;
 }
+/* Telefonda iki satıra inen uzun adlar için fotoğrafa biraz daha az yer */
+.eser--uzun-ad { --ad-payi: 15.5rem; }
 /* Genişlik, fotoğraf yüklenmeden önce de bilinsin diye en/boy oranından
    hesaplanır: böylece sayfa kaymaz ve "Esere git" doğru yere iner. */
 .eser__foto img {
-  --yukseklik: 65vh;
+  /* Fotoğraf + "Eser No" + çalgının adı aynı ekrana sığsın:
+     ekran boyu − üst çubuk (60px) − boşluklar − eser no − ad ≈ 13rem */
+  --yukseklik: max(10rem, calc(var(--ekran) - var(--ad-payi, 13rem))); /* yatay telefonda bile en az 160px */
   margin-inline: auto;
   width: min(100%, var(--en) * 1px, var(--yukseklik) * var(--en) / var(--boy));
   height: auto;
@@ -565,7 +579,6 @@ a:hover { text-decoration-thickness: 2px; }
   }
   .dinle__tel { height: 2.75rem; }
 
-  .eser__foto img { --yukseklik: 70vh; }
 }
 
 /* ---------- Masaüstü (896px ve üstü) ---------- */
@@ -591,7 +604,8 @@ a:hover { text-decoration-thickness: 2px; }
     top: 5rem;
   }
   .eser__foto img {
-    --yukseklik: 80vh;
+    /* Masaüstünde ad fotoğrafın yanında; fotoğraf ekranı taşmasın yeter */
+    --yukseklik: calc(var(--ekran) - 8rem);
     margin-inline: 0;
   }
 }
