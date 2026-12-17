@@ -1,0 +1,35 @@
+SES KAYITLARI
+============
+
+Her eserin "Sesini dinle" düğmesi bu klasördeki bir MP3 dosyasını çalar.
+Dosya yoksa sitede "Bu eserin ses kaydı henüz eklenmedi." yazar.
+
+Kayıtları aşağıdaki adlarla bu klasöre koymanız yeterli:
+
+01-kabak-kemane.mp3
+02-azerbaycan-tari.mp3
+03-arbane.mp3
+04-garmon.mp3
+05-rebap.mp3
+06-rud.mp3
+07-komuz.mp3
+08-cogur.mp3
+09-yaren.mp3
+10-zilli-def.mp3
+11-dombira.mp3
+12-gusle.mp3
+13-balalayka.mp3
+14-karadeniz-kemencesi.mp3
+15-santur.mp3
+16-kilkiyak.mp3
+17-ayakli-keman.mp3
+18-mey.mp3
+19-cumbus.mp3
+20-kaval.mp3
+21-dede-sazi.mp3
+22-agiz-komuzu.mp3
+23-bas-baglama.mp3
+24-tahtaci-semah-sazi.mp3
+25-didgeridoo.mp3
+
+Telefonlarda hızlı açılması için kayıtları 128 kbps MP3 olarak kaydedin.

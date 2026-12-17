@@ -1,0 +1,534 @@
+/* =========================================================
+   Müze'ye Ses Ver — Bornova Etnografya Müzesi
+   Tasarım tokenları
+   ========================================================= */
+:root {
+  /* Renk */
+  --vitrin: #ebebea;      /* PDF'teki zemin grisi */
+  --vitrin-koyu: #dedcd8; /* ikincil yüzey */
+  --murekkep: #1c1a17;    /* metin */
+  --murekkep-2: #4a4640;  /* ikincil metin */
+  --ceviz: #5a3a22;       /* ceviz ahşap: butonlar, bağlantılar */
+  --tel: #a8742f;         /* sarı pirinç tel: oynatıcı ilerlemesi */
+  --kaynak: #b3261e;      /* PDF'teki kaynak kırmızısı (AA kontrastlı) */
+  --cizgi: #c9c5be;
+
+  /* Yazı */
+  --font-baslik: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --font-metin: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+
+  --t-hero: clamp(3.25rem, 2rem + 6.5vw, 7.5rem);
+  --t-h1: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --t-h2: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+  --t-h3: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem);
+  --t-metin: 1.0625rem;
+  --t-kucuk: 0.9375rem;
+
+  /* Boşluk */
+  --b-1: 0.5rem;
+  --b-2: 1rem;
+  --b-3: 1.5rem;
+  --b-4: 2.5rem;
+  --b-5: 4rem;
+  --b-6: clamp(4rem, 3rem + 5vw, 8rem);
+
+  --genislik: 76rem;
+  --kenar: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+}
+
+/* ---------- Temel ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--vitrin);
+  color: var(--murekkep);
+  font-family: var(--font-metin);
+  font-size: var(--t-metin);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3 {
+  font-family: var(--font-baslik);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p { margin: 0; }
+
+a {
+  color: var(--ceviz);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--ceviz);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.gizli {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.atla {
+  position: absolute;
+  left: var(--b-2);
+  top: -4rem;
+  z-index: 20;
+  background: var(--murekkep);
+  color: var(--vitrin);
+  padding: var(--b-1) var(--b-2);
+}
+.atla:focus { top: var(--b-1); }
+
+.kap {
+  width: 100%;
+  max-width: var(--genislik);
+  margin-inline: auto;
+  padding-inline: var(--kenar);
+}
+
+/* ---------- Üst çubuk ---------- */
+.ust {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--vitrin) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--cizgi);
+}
+.ust__ic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--b-2);
+  min-height: 3.75rem;
+}
+.ust__ad {
+  font-family: var(--font-baslik);
+  font-size: 1rem;
+  color: var(--murekkep);
+  text-decoration: none;
+  display: inline-block;
+  padding-block: 0.7rem;
+}
+/* Telefonda yalnız "Eser bul" görünür; içindekiler hemen kapağın altında,
+   adres de sayfanın sonunda. */
+.ust__bag li:first-child,
+.ust__bag li:last-child { display: none; }
+.ust__bag {
+  display: flex;
+  gap: var(--b-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-kucuk);
+}
+.ust__bag a {
+  color: var(--murekkep);
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-block;
+  padding-block: 0.8rem; /* en az 44px dokunma alanı */
+}
+.ust__bag a:hover { text-decoration: underline; }
+
+/* ---------- Kapak ---------- */
+/* Telefonda kapak kısa tutulur ki içindekiler ilk ekrana yakın olsun. */
+.kapak__foto {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+.kapak__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.kapak__metin {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--b-3);
+  padding: var(--b-4) var(--kenar) 0;
+}
+.kapak h1 {
+  font-size: var(--t-hero);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.kapak__alt {
+  margin-top: var(--b-3);
+  max-width: 28ch;
+  font-size: 1.1875rem;
+  color: var(--murekkep-2);
+}
+.kapak__iletisim {
+  display: none; /* telefonda adres alt bilgide */
+  align-self: flex-end;
+  font-style: normal;
+  font-size: var(--t-kucuk);
+  line-height: 1.5;
+  text-align: left;
+}
+.kapak__iletisim dt {
+  font-weight: 600;
+}
+.kapak__iletisim dd {
+  margin: 0 0 var(--b-2);
+}
+
+/* ---------- İçindekiler ---------- */
+.icindekiler {
+  padding-block: var(--b-6);
+}
+.icindekiler h2 {
+  font-size: var(--t-h1);
+  text-align: center;
+  margin-bottom: var(--b-4);
+}
+
+.bul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--b-2);
+  margin: 0 auto var(--b-5);
+  max-width: 34rem;
+}
+.bul label {
+  flex-basis: 100%;
+  text-align: center;
+  color: var(--murekkep-2);
+}
+.bul input {
+  width: 7rem;
+  min-height: 3rem;
+  padding: 0 var(--b-2);
+  font: inherit;
+  font-size: 1.25rem;
+  text-align: center;
+  color: var(--murekkep);
+  background: #fff;
+  border: 1px solid var(--murekkep-2);
+  border-radius: 6px;
+}
+.bul input[aria-invalid="true"] { border-color: var(--kaynak); }
+.bul button {
+  min-height: 3rem;
+  padding: 0 var(--b-3);
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--ceviz);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.bul button:hover { background: #462c18; }
+.bul__hata {
+  flex-basis: 100%;
+  min-height: 1.6em;
+  text-align: center;
+  color: var(--kaynak);
+  font-size: var(--t-kucuk);
+}
+
+.liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 3 15rem;
+  column-gap: var(--b-5);
+}
+.liste li { break-inside: avoid; }
+.liste a {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  align-items: baseline;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--cizgi);
+  color: var(--murekkep);
+  text-decoration: none;
+}
+.liste a:hover .liste__ad { text-decoration: underline; }
+.liste__no {
+  font-variant-numeric: tabular-nums;
+  color: var(--murekkep-2);
+  font-size: var(--t-kucuk);
+}
+.liste__ad {
+  font-family: var(--font-baslik);
+  font-size: 1.1875rem;
+}
+
+/* ---------- Eser ---------- */
+.eser {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--b-4);
+  align-items: start;
+  padding-block: var(--b-6);
+  border-top: 1px solid var(--cizgi);
+}
+
+.eser__foto {
+  margin: 0;
+}
+/* Genişlik, fotoğraf yüklenmeden önce de bilinsin diye en/boy oranından
+   hesaplanır: böylece sayfa kaymaz ve "Esere git" doğru yere iner. */
+.eser__foto img {
+  --yukseklik: 65vh;
+  margin-inline: auto;
+  width: min(100%, var(--en) * 1px, var(--yukseklik) * var(--en) / var(--boy));
+  height: auto;
+  /* vitrinlerin ceviz kaidesi */
+  border-bottom: 10px solid var(--ceviz);
+}
+
+.eser__no {
+  font-family: var(--font-baslik);
+  font-size: 1.375rem;
+  color: var(--murekkep-2);
+  margin-bottom: var(--b-1);
+}
+.eser h2 {
+  font-size: var(--t-h2);
+}
+/* "Esere git" başlığa odak taşır; ekran okuyucu için yeterli, çerçeve gerekmez */
+.eser h2[tabindex="-1"]:focus { outline: none; }
+.eser__koken {
+  display: inline-block;
+  margin-left: 0.35em;
+  font-family: var(--font-metin);
+  font-size: 1rem;
+  color: var(--murekkep-2);
+  vertical-align: 0.2em;
+  letter-spacing: 0;
+}
+.eser h3 {
+  font-size: var(--t-h3);
+  margin: var(--b-4) 0 var(--b-2);
+}
+.eser__metin > p:not([class]) {
+  max-width: 64ch;
+}
+.eser__metin > p:not([class]) + p:not([class]) {
+  margin-top: var(--b-2);
+}
+.eser__bekliyor {
+  max-width: 64ch;
+  padding: var(--b-2) var(--b-3);
+  background: var(--vitrin-koyu);
+  border-left: 3px solid var(--ceviz);
+}
+.kaynak {
+  margin-top: var(--b-3);
+  max-width: 64ch;
+  font-size: var(--t-kucuk);
+  color: var(--kaynak);
+  overflow-wrap: anywhere;
+}
+.kaynak a {
+  color: var(--kaynak);
+  display: inline-block;
+  padding-block: 0.7rem; /* telefonda rahat dokunma */
+  margin-block: -0.7rem; /* görünen satır aralığını değiştirmez */
+}
+
+.eser__gezinti {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--b-1) var(--b-3);
+  margin-top: var(--b-4);
+  padding-top: var(--b-2);
+  border-top: 1px solid var(--cizgi);
+  font-size: var(--t-kucuk);
+}
+.eser__gezinti a {
+  display: inline-block;
+  padding-block: 0.75rem; /* en az 44px dokunma alanı */
+}
+
+/* ---------- Oynatıcı: "Sesini dinle" ----------
+   Sayfanın tek gösterişli öğesi: ilerleme çubuğu bir çalgı teli.
+   Çalarken tel titreşir. */
+.dinle {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: start;
+  align-items: center;
+  gap: var(--b-1) var(--b-3);
+  margin-top: var(--b-3);
+  max-width: 34rem;
+}
+.dinle__dugme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0 1.25rem 0 0.4rem;
+  font: inherit;
+  font-family: var(--font-baslik);
+  font-size: 1.25rem;
+  color: var(--murekkep);
+  background: transparent;
+  border: 1px solid var(--murekkep);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.dinle__dugme:hover { background: var(--vitrin-koyu); }
+.dinle__ikon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--ceviz);
+  color: #fff;
+  flex: none;
+}
+.dinle__ikon svg { width: 1.25rem; height: 1.25rem; }
+.dinle__ikon .ikon-durdur { display: none; }
+.dinle[data-durum="caliyor"] .ikon-cal { display: none; }
+.dinle[data-durum="caliyor"] .ikon-durdur { display: block; }
+
+.dinle__tel {
+  position: relative;
+  justify-self: stretch;
+  height: 2rem;
+  color: var(--murekkep-2);
+}
+.dinle__tel svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.dinle__tel .tel-ilerleme {
+  color: var(--tel);
+  clip-path: inset(0 calc(100% - var(--ilerleme, 0%)) 0 0);
+}
+.dinle__tel path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transform-origin: center;
+  transform-box: fill-box;
+  transform: scaleY(0.03); /* durgun tel: neredeyse düz çizgi */
+}
+.dinle__tel .tel-ilerleme path { stroke-width: 2.5; }
+.dinle[data-durum="caliyor"] .dinle__tel path {
+  animation: tel 0.11s linear infinite alternate;
+}
+@keyframes tel {
+  from { transform: scaleY(1); }
+  to   { transform: scaleY(-1); }
+}
+
+.dinle__durum {
+  grid-column: 1 / -1;
+  min-height: 1.5em;
+  font-size: var(--t-kucuk);
+  color: var(--murekkep-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Alt bilgi ---------- */
+.alt {
+  padding-block: var(--b-5);
+  background: var(--murekkep);
+  color: var(--vitrin);
+}
+.alt__ic {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--b-4);
+}
+.alt h2 {
+  font-size: 2rem;
+  margin-bottom: var(--b-2);
+}
+.alt a {
+  color: var(--vitrin);
+  display: inline-block;
+  padding-block: 0.7rem;
+}
+.alt address { font-style: normal; line-height: 1.7; }
+
+/* ---------- Büyük telefon ve tablet (480px ve üstü) ---------- */
+@media (min-width: 30rem) {
+  .ust__ad { font-size: 1.125rem; }
+  .ust__bag li:first-child,
+  .ust__bag li:last-child { display: list-item; }
+
+  .dinle {
+    grid-template-columns: auto 1fr;
+    justify-items: stretch;
+  }
+  .dinle__tel { height: 2.75rem; }
+
+  .eser__foto img { --yukseklik: 70vh; }
+}
+
+/* ---------- Masaüstü (896px ve üstü) ---------- */
+@media (min-width: 56rem) {
+  .kapak {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: min(52rem, calc(100svh - 3.75rem));
+  }
+  .kapak__foto { aspect-ratio: auto; }
+  .kapak__metin {
+    gap: var(--b-5);
+    padding: var(--b-5) var(--kenar) var(--b-4);
+  }
+  .kapak__iletisim { display: block; }
+
+  .eser {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--b-5);
+  }
+  .eser__foto {
+    position: sticky;
+    top: 5rem;
+  }
+  .eser__foto img {
+    --yukseklik: 80vh;
+    margin-inline: 0;
+  }
+}
+
+/* ---------- Hareket azaltma ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .dinle[data-durum="caliyor"] .dinle__tel path {
+    animation: none;
+    transform: scaleY(0.4);
+  }
+}

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Müze’ye Ses Ver | Bornova Etnografya Müzesi</title>
+  <meta name="description" content="Bornova Etnografya Müzesi’ndeki 25 halk çalgısını tanıyın ve seslerini dinleyin.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz@6..96&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/muze-ic-mekan.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust">
+    <div class="kap ust__ic">
+      <a class="ust__ad" href="#">Bornova Etnografya Müzesi</a>
+      <nav aria-label="Ana menü">
+        <ul class="ust__bag">
+          <li><a href="#icindekiler">İçindekiler</a></li>
+          <li><a href="#bul-no">Eser bul</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="kapak" aria-labelledby="kapak-baslik">
+      <figure class="kapak__foto">
+        <img src="images/muze-ic-mekan.jpg" width="1024" height="683" fetchpriority="high" decoding="async"
+             alt="Bornova Etnografya Müzesi’nin ahşap tavanlı salonu: cam vitrinler ve yöresel kıyafetli mankenler">
+      </figure>
+      <div class="kapak__metin">
+        <div>
+          <h1 id="kapak-baslik">Müze’ye<br>Ses Ver</h1>
+          <p class="kapak__alt">Vitrindeki 25 halk çalgısını tanıyın, her birinin sesini dinleyin.</p>
+        </div>
+        <dl class="kapak__iletisim">
+          <dt>Adres</dt>
+          <dd>Erzene, Fevzi Çakmak Cd. No:33<br>35040 Bornova/İzmir</dd>
+          <dt>Telefon</dt>
+          <dd><a href="tel:+902323424878">(0232) 342 48 78</a></dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="icindekiler kap" id="icindekiler" aria-labelledby="icindekiler-baslik">
+      <h2 id="icindekiler-baslik">İçindekiler</h2>
+
+      <form class="bul" id="bul" novalidate>
+        <label for="bul-no">Vitrindeki eser numarasını yazın</label>
+        <input id="bul-no" name="no" type="number" inputmode="numeric" min="1" max="25" aria-describedby="bul-hata">
+        <button type="submit">Esere git</button>
+        <p class="bul__hata" id="bul-hata" aria-live="polite"></p>
+      </form>
+
+      <ol class="liste">
+        <li><a href="#eser-1"><span class="liste__no">1</span><span class="liste__ad">Kabak Kemane</span></a></li>
+        <li><a href="#eser-2"><span class="liste__no">2</span><span class="liste__ad">Azerbeycan Tarı</span></a></li>
+        <li><a href="#eser-3"><span class="liste__no">3</span><span class="liste__ad">Arbane</span></a></li>
+        <li><a href="#eser-4"><span class="liste__no">4</span><span class="liste__ad">Garmon</span></a></li>
+        <li><a href="#eser-5"><span class="liste__no">5</span><span class="liste__ad">Rebap</span></a></li>
+        <li><a href="#eser-6"><span class="liste__no">6</span><span class="liste__ad">Rud</span></a></li>
+        <li><a href="#eser-7"><span class="liste__no">7</span><span class="liste__ad">Komuz</span></a></li>
+        <li><a href="#eser-8"><span class="liste__no">8</span><span class="liste__ad">Çöğür</span></a></li>
+        <li><a href="#eser-9"><span class="liste__no">9</span><span class="liste__ad">Yaren</span></a></li>
+        <li><a href="#eser-10"><span class="liste__no">10</span><span class="liste__ad">Zilli Def</span></a></li>
+        <li><a href="#eser-11"><span class="liste__no">11</span><span class="liste__ad">Dombıra</span></a></li>
+        <li><a href="#eser-12"><span class="liste__no">12</span><span class="liste__ad">Gusle</span></a></li>
+        <li><a href="#eser-13"><span class="liste__no">13</span><span class="liste__ad">Balalayka</span></a></li>
+        <li><a href="#eser-14"><span class="liste__no">14</span><span class="liste__ad">Karadeniz Kemençesi</span></a></li>
+        <li><a href="#eser-15"><span class="liste__no">15</span><span class="liste__ad">Santur</span></a></li>
+        <li><a href="#eser-16"><span class="liste__no">16</span><span class="liste__ad">Kılkıyak</span></a></li>
+        <li><a href="#eser-17"><span class="liste__no">17</span><span class="liste__ad">Rebap (Ayaklı Keman)</span></a></li>
+        <li><a href="#eser-18"><span class="liste__no">18</span><span class="liste__ad">Mey</span></a></li>
+        <li><a href="#eser-19"><span class="liste__no">19</span><span class="liste__ad">Cümbüş</span></a></li>
+        <li><a href="#eser-20"><span class="liste__no">20</span><span class="liste__ad">Kaval</span></a></li>
+        <li><a href="#eser-21"><span class="liste__no">21</span><span class="liste__ad">Dede Sazı (Balta Sazı)</span></a></li>
+        <li><a href="#eser-22"><span class="liste__no">22</span><span class="liste__ad">Ağız Komuzu</span></a></li>
+        <li><a href="#eser-23"><span class="liste__no">23</span><span class="liste__ad">Bas Bağlama</span></a></li>
+        <li><a href="#eser-24"><span class="liste__no">24</span><span class="liste__ad">Tahtacı Semah Sazı</span></a></li>
+        <li><a href="#eser-25"><span class="liste__no">25</span><span class="liste__ad">Didgeridoo (Diciridu)</span></a></li>
+      </ol>
+    </section>
+
+    <div class="kap">
+
+      <!-- 1 -->
+      <article class="eser" id="eser-1" aria-labelledby="eser-1-b">
+        <figure class="eser__foto"><img src="images/01-kabak-kemane.jpg" width="720" height="960" style="--en:720;--boy:960" loading="lazy" alt="Vitrinde yayıyla birlikte duran iki kabak kemane"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 1</p>
+          <h2 id="eser-1-b" tabindex="-1">Kabak Kemane</h2>
+          <div class="dinle" data-ses="audio/01-kabak-kemane.mp3" data-ad="Kabak Kemane"></div>
+          <h3>Kabak Kemane de neymiş?</h3>
+          <p>Kabak kemane geçmişten günümüze kadar otantik görünüşünü korumuş bir halk çalgısıdır.</p>
+          <p>Kabak kemane, Türk Halk Müziği’nin telli, yaylı ve deri kapaklı sazlarımızın tek örneğidir. Menşei Orta Asya’ya dayanmaktadır. Gövdesi deri, iki veya üç telli olan bir halk çalgısıdır. Yörelere ve biçimlerine göre farklılık gösterir. Kabak kemane yapımında kullanılan malzemeler; su kabağı, sığırın yürek derisi, ser ağaç (sap için), ardıç, gürgen, ceviz, erik ağacı, teldir.</p>
+          <p class="kaynak">Kaynak: <a href="https://tufak.org.tr/turkhalkcalgilari.html" target="_blank" rel="noopener">tufak.org.tr/turkhalkcalgilari.html</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#icindekiler">İçindekiler</a><a href="#eser-2">Sonraki: Azerbeycan Tarı</a></nav>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="eser" id="eser-2" aria-labelledby="eser-2-b">
+        <figure class="eser__foto"><img src="images/02-azerbaycan-tari.jpg" width="600" height="800" style="--en:600;--boy:800" loading="lazy" alt="Tuğla duvarın önündeki vitrinde dik duran Azerbaycan tarı"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 2</p>
+          <h2 id="eser-2-b" tabindex="-1">Azerbeycan Tarı</h2>
+          <div class="dinle" data-ses="audio/02-azerbaycan-tari.mp3" data-ad="Azerbeycan Tarı"></div>
+          <h3>Azerbeycan Tarı da neymiş?</h3>
+          <p>Tar, Azerbaycan genelindeki topluluklar tarafından geleneksel olarak üretilen ve icra edilen uzun saplı, telli bir lavtadır. Birçok kişi tarafından ülkenin önde gelen müzik enstrümanı olarak kabul edilen tar, birçok geleneksel müzik stilinde tek başına veya diğer enstrümanlarla birlikte çalınır.</p>
+          <p class="kaynak">Kaynak: <a href="https://ich.unesco.org/en/RL/craftsmanship-and-performance-art-of-the-tar-a-long-necked-string-musical-instrument-00671" target="_blank" rel="noopener">UNESCO, Somut Olmayan Kültürel Miras: Tar</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-1">Önceki: Kabak Kemane</a><a href="#icindekiler">İçindekiler</a><a href="#eser-3">Sonraki: Arbane</a></nav>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="eser" id="eser-3" aria-labelledby="eser-3-b">
+        <figure class="eser__foto"><img src="images/03-arbane.jpg" width="1120" height="840" style="--en:1120;--boy:840" loading="lazy" alt="Vitrinde yatay duran, deri yüzeyi eskimiş büyük yuvarlak arbane"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 3</p>
+          <h2 id="eser-3-b" tabindex="-1">Arbane</h2>
+          <div class="dinle" data-ses="audio/03-arbane.mp3" data-ad="Arbane"></div>
+          <h3>Arbane de neymiş?</h3>
+          <p>Arbane, Orta Doğu kökenli bir çalgı olup, çeşitli şekil ve yöntemlerle üretilmektedir. Tarih boyunca farklı kültürlerde farklı isimlerle anılan arbane, çeşitli malzemeler kullanılarak üretilmektedir. Gövdesi genellikle ağaçtan yapılırken, orta kısmındaki deri parçası ise genellikle keçi derisi kullanılarak oluşturuluyor.</p>
+          <p class="kaynak">Kaynak: <a href="https://gzt.adu.edu.tr/haber/eski-bir-turkmen-enstrumanin-yeniden-dogusu-erbane-7196" target="_blank" rel="noopener">ADÜ Gazete: Eski bir Türkmen enstrümanının yeniden doğuşu, erbane</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-2">Önceki: Azerbeycan Tarı</a><a href="#icindekiler">İçindekiler</a><a href="#eser-4">Sonraki: Garmon</a></nav>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="eser" id="eser-4" aria-labelledby="eser-4-b">
+        <figure class="eser__foto"><img src="images/04-garmon.jpg" width="720" height="960" style="--en:720;--boy:960" loading="lazy" alt="Sedef işlemeli, körüğü açık garmon"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 4</p>
+          <h2 id="eser-4-b" tabindex="-1">Garmon</h2>
+          <div class="dinle" data-ses="audio/04-garmon.mp3" data-ad="Garmon"></div>
+          <h3>Garmon da neymiş?</h3>
+          <p>Garmon, akordeonun ses ve ezgi zenginliği yönünden bir üst sınıfıdır. Sanayinin gelişmesi ile tulumun perdelerle geliştirilmesinden doğan bir sazdır. Azerbaycan ve Dağıstan yöresinin hâkim sazlarındandır.</p>
+          <p>Dağıstan ve Azerbaycan’ın bazı yörelerinde el tezgâhlarında imal edilir. Ahşap kısımları genellikle ceviz ve dişbudak ağacından yapılır. Dut ağacından imal edilenleri de bulunur. Nota değerleri yönünden de akordeondan daha güçlü yapısal özelliklere sahiptir.</p>
+          <p class="kaynak">Kaynak: <a href="https://igdir.ktb.gov.tr/TR-55674/halk-calgilari.html" target="_blank" rel="noopener">igdir.ktb.gov.tr/TR-55674/halk-calgilari.html</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-3">Önceki: Arbane</a><a href="#icindekiler">İçindekiler</a><a href="#eser-5">Sonraki: Rebap</a></nav>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="eser" id="eser-5" aria-labelledby="eser-5-b">
+        <figure class="eser__foto"><img src="images/05-rebap.jpg" width="720" height="960" style="--en:720;--boy:960" loading="lazy" alt="Uzun saplı, deri gövdeli Özbek rebabı"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 5</p>
+          <h2 id="eser-5-b" tabindex="-1">Rebap <span class="eser__koken">(Özbekistan)</span></h2>
+          <div class="dinle" data-ses="audio/05-rebap.mp3" data-ad="Rebap"></div>
+          <h3>Rebap da neymiş?</h3>
+          <p>Rebap, çoğunlukla Orta Asya, Kuzey Afrika, Orta Doğu, Güneydoğu Asya ve Avrupa’nın bazı bölgelerinde kullanılan, çeşitli biçimleri olan telli bir çalgı türüdür. Bir saz türüdür, gövdesi Hindistan cevizi kabuğundan yapılır. Tel sayısı bir ile beş arasındadır, çoğunlukla üç tellidir ama bazen beş telli de olabilir.</p>
+          <p class="kaynak">Kaynak: <a href="https://tr.wikipedia.org/wiki/Rebap" target="_blank" rel="noopener">Vikipedi: Rebap</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-4">Önceki: Garmon</a><a href="#icindekiler">İçindekiler</a><a href="#eser-6">Sonraki: Rud</a></nav>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="eser" id="eser-6" aria-labelledby="eser-6-b">
+        <figure class="eser__foto"><img src="images/06-rud.jpg" width="600" height="800" style="--en:600;--boy:800" loading="lazy" alt="Gövdesinin yarısı deri, yarısı ahşap kaplı rud"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 6</p>
+          <h2 id="eser-6-b" tabindex="-1">Rud</h2>
+          <div class="dinle" data-ses="audio/06-rud.mp3" data-ad="Rud"></div>
+          <h3>Rud da neymiş?</h3>
+          <p>Esasen, saray çalgı aleti sayılan rud 16.–17. yüzyıllara kadar Azerbaycan bölgesinde kullanılmıştır. Araştırmalardan, rudun ilk örneklerinin çanağı balkabağından, telleri ise ipekten veya bağırsaktan hazırlandığı anlaşılıyor. Onun dış görünüşü de balkabağını hatırlatıyor. Yapısına göre başka telli çalgı aletlerinden seçilen rudun ön tarafının yarısı balık derisiyle, geri kalan kısmı ise çam ağacından yapılmış örtükle kaplıdır. İlk dönemler parmakla, sonraları ise yumuşak materyalden hazırlanmış mızrapla çalınmıştır.</p>
+          <p>Çanağı dut, erik, kolu ve kellesi ceviz, burguları armut ağacından yapılır. Rud’un koluna 12 perde bağlanır. Bam tel sese sahiptir.</p>
+          <p class="kaynak">Kaynak: <a href="https://www.azerbaijans.com/content_252_tr.html" target="_blank" rel="noopener">azerbaijans.com/content_252_tr.html</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-5">Önceki: Rebap</a><a href="#icindekiler">İçindekiler</a><a href="#eser-7">Sonraki: Komuz</a></nav>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="eser" id="eser-7" aria-labelledby="eser-7-b">
+        <figure class="eser__foto"><img src="images/07-komuz.jpg" width="600" height="800" style="--en:600;--boy:800" loading="lazy" alt="Vitrinde asılı duran, üç telli, açık renk ahşap komuz"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 7</p>
+          <h2 id="eser-7-b" tabindex="-1">Komuz</h2>
+          <div class="dinle" data-ses="audio/07-komuz.mp3" data-ad="Komuz"></div>
+          <h3>Komuz da neymiş?</h3>
+          <p>Komuz, üç telli ve perdesiz bir çalgıdır. Kırgızlar genellikle bu çalgıyı, destanlara eşlik amaçlı kullanmıştır. Bu küçük, yassı çalgı; eski zamanlarda ata binerken sırtta taşınmıştır. Perdesiz olması, Orta Asya çalgılarının geneline bakıldığında istisnai bir durumdur. 3 adet telin ortada bulunanı, genellikle diğer tellerden daha yüksek bir akorda sahiptir.</p>
+          <p class="kaynak">Kaynak: <a href="http://muzikkoleksiyonu.com/komuz/" target="_blank" rel="noopener">muzikkoleksiyonu.com/komuz</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-6">Önceki: Rud</a><a href="#icindekiler">İçindekiler</a><a href="#eser-8">Sonraki: Çöğür</a></nav>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="eser" id="eser-8" aria-labelledby="eser-8-b">
+        <figure class="eser__foto"><img src="images/08-cogur.jpg" width="1120" height="840" style="--en:1120;--boy:840" loading="lazy" alt="Gövdesinde yıldız biçimli ses deliği olan çöğür, arkasında iki bağlama"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 8</p>
+          <h2 id="eser-8-b" tabindex="-1">Çöğür</h2>
+          <div class="dinle" data-ses="audio/08-cogur.mp3" data-ad="Çöğür"></div>
+          <h3>Çöğür de neymiş?</h3>
+          <p>Divan sazına yakın büyüklüktedir. Dokuz veya altı tel takılır. Çöğürün alt iki teli La sesine akort edilir. Orta tellerden biri La, diğeri ise Re sesine akort edilir. Üst teller Sol sesine akort edilir. 15 kadar perdesi bulunur.</p>
+          <p class="kaynak">Kaynak: Alan, M. (2024). Türk müziği çalgılarından Bağlama ailesine analitik bir bakış. <i>Türk Organoloji Dergisi</i>, 11–17.</p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-7">Önceki: Komuz</a><a href="#icindekiler">İçindekiler</a><a href="#eser-9">Sonraki: Yaren</a></nav>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="eser" id="eser-9" aria-labelledby="eser-9-b">
+        <figure class="eser__foto"><img src="images/09-yaren.jpg" width="600" height="800" style="--en:600;--boy:800" loading="lazy" alt="İki saplı, tek gövdeli yaren sazı"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 9</p>
+          <h2 id="eser-9-b" tabindex="-1">Yaren</h2>
+          <div class="dinle" data-ses="audio/09-yaren.mp3" data-ad="Yaren"></div>
+          <h3>Yaren de neymiş?</h3>
+          <p>Tasarımını, Denizli yöresi ile özdeşleşmiş ve Türk halk müziğinin “üstad”ları arasında kabul edilen Özay Gönlüm’ün tambura, bağlama ve curayı aynı gövdede birleştirerek yaptığı yaren isimli saz, ilk defa Cafer Açın tarafından imal edilmiştir. Saza bu ismi, 1976’da TRT’de Halit Kıvanç’ın sunduğu “Bir Kadın Bir Erkek Yarışması”nda izleyicilerin vermesi öngörülmüş, iki hafta sonraki programda zamanın Tefenni Kaymakamı Yüksel Ayhan’ın verdiği yâren ismi genel kabul görmüştür.</p>
+          <p class="kaynak">Kaynaklar: <a href="https://tr.wikipedia.org/wiki/Y%C3%A2ren_(%C3%A7alg%C4%B1)" target="_blank" rel="noopener">Vikipedi: Yâren (çalgı)</a>, <a href="https://tr.wikipedia.org/wiki/%C3%96zay_G%C3%B6nl%C3%BCm" target="_blank" rel="noopener">Vikipedi: Özay Gönlüm</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-8">Önceki: Çöğür</a><a href="#icindekiler">İçindekiler</a><a href="#eser-10">Sonraki: Zilli Def</a></nav>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="eser" id="eser-10" aria-labelledby="eser-10-b">
+        <figure class="eser__foto"><img src="images/10-zilli-def.jpg" width="960" height="720" style="--en:960;--boy:720" loading="lazy" alt="Kenarında pirinç zilleri olan deri yüzlü zilli def"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 10</p>
+          <h2 id="eser-10-b" tabindex="-1">Zilli Def</h2>
+          <div class="dinle" data-ses="audio/10-zilli-def.mp3" data-ad="Zilli Def"></div>
+          <h3>Zilli Def de neymiş?</h3>
+          <p>Ahşaptan imal edilen yuvarlak kasnağın bir ya da iki yanına, deriden bir örtü geçirilerek imal edilen ve parmak vuruşlarıyla çalınan müzik aletidir. Ritim amacıyla kullanılır. Ankara yöresinin halk çalgılarındandır.</p>
+          <p>Tefin kökeni bilinmemektedir, ancak MÖ 1700’lü yıllardan itibaren tarihi yazılarda yer almaktadır ve ilk olarak Antik Mısır’da, Antik Yakın Doğu’da ve nihayetinde Yunanistan ve diğer yerlerde antik müzisyenler tarafından kullanılmıştır. Arnavut, Arap, Balkan, İsrail, Türk, Yunan, İtalyan, Fransız ve İspanyol halk müziği, klasik müzik, Fars müziği, samba, gospel müziği, pop müzik, country müzik ve rock müzik gibi birçok müzik türünde kullanılır.</p>
+          <p class="kaynak">Kaynaklar: <a href="https://antalya.ktb.gov.tr/TR-341698/zilli-def.html" target="_blank" rel="noopener">antalya.ktb.gov.tr: Zilli def</a>, <a href="https://en.wikipedia.org/wiki/Tambourine" target="_blank" rel="noopener">Wikipedia: Tambourine</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-9">Önceki: Yaren</a><a href="#icindekiler">İçindekiler</a><a href="#eser-11">Sonraki: Dombıra</a></nav>
+        </div>
+      </article>
+
+      <!-- 11 -->
+      <article class="eser" id="eser-11" aria-labelledby="eser-11-b">
+        <figure class="eser__foto"><img src="images/11-dombira.jpg" width="600" height="800" style="--en:600;--boy:800" loading="lazy" alt="Armut biçimli gövdesi ve uzun sapıyla dombıra"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 11</p>
+          <h2 id="eser-11-b" tabindex="-1">Dombıra</h2>
+          <div class="dinle" data-ses="audio/11-dombira.mp3" data-ad="Dombıra"></div>
+          <h3>Dombıra da neymiş?</h3>
+          <p>Dombıra, uzun boyunlu ve telli Türk çalgısıdır. Kazakistan, Özbekistan, Kırgızistan gibi Orta Asya ülkelerinde yaygın olarak kullanılmaktadır. Dombra ilk olarak Orta Çağ’da ortaya çıkmıştır. Türklerin ortak müzik aleti olarak kabul edilir. Nogay Türkleri’nin kültüründe de önemli bir yer tutar. Dombra’nın Kazakistan kültüründeki öneminden dolayı 2018’den itibaren resmi olarak Millî Dombra Günü kutlanmaya başlandı. Millî Dombra Günü temmuz ayının ilk pazar günü kutlanmaktadır.</p>
+          <p class="kaynak">Kaynak: <a href="https://tr.wikipedia.org/wiki/Dombra" target="_blank" rel="noopener">Vikipedi: Dombra</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-10">Önceki: Zilli Def</a><a href="#icindekiler">İçindekiler</a><a href="#eser-12">Sonraki: Gusle</a></nav>
+        </div>
+      </article>
+
+      <!-- 12 -->
+      <article class="eser" id="eser-12" aria-labelledby="eser-12-b">
+        <figure class="eser__foto"><img src="images/12-gusle.jpg" width="440" height="960" style="--en:440;--boy:960" loading="lazy" alt="Yayıyla birlikte vitrinde duran, deri kapaklı gusle"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 12</p>
+          <h2 id="eser-12-b" tabindex="-1">Gusle</h2>
+          <div class="dinle" data-ses="audio/12-gusle.mp3" data-ad="Gusle"></div>
+          <h3>Gusle de neymiş?</h3>
+          <p>Bosna-Hersek’te kullanılan eski bir halk çalgısıdır. Yuvarlak hale getirilmiş ve içi oyulmuş ahşap gövdeye sap takılır.</p>
+          <p>Oyulan kısım, oğlak derisi gerilerek kapatılır. Alt eşik ile üst eşik arasına, yıkanıp temizlenmiş (30 tane kadar) bir tutam at kılı takılır. Bu bir tutam at kılı, bir tel yerine geçer. Bu yüzden bir burgusu vardır. “Gudalo” dedikleri yaya da at kılı takılıp reçine sürülür. Gusle ile temiz ve ayrıntılı melodi çalınamaz.</p>
+          <p class="kaynak">Kaynak: <a href="https://bosnaklar1.com/bosnak-calgisi-gusla.html/" target="_blank" rel="noopener">bosnaklar1.com: Boşnak çalgısı gusla</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-11">Önceki: Dombıra</a><a href="#icindekiler">İçindekiler</a><a href="#eser-13">Sonraki: Balalayka</a></nav>
+        </div>
+      </article>
+
+      <!-- 13 -->
+      <article class="eser" id="eser-13" aria-labelledby="eser-13-b">
+        <figure class="eser__foto"><img src="images/13-balalayka.jpg" width="600" height="800" style="--en:600;--boy:800" loading="lazy" alt="Üçgen gövdeli balalayka"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 13</p>
+          <h2 id="eser-13-b" tabindex="-1">Balalayka</h2>
+          <div class="dinle" data-ses="audio/13-balalayka.mp3" data-ad="Balalayka"></div>
+          <h3>Balalayka da neymiş?</h3>
+          <p>Balalayka, lavta ailesinden Rusya’ya özgü bir telli çalgı türüdür. Genellikle Orta Asya’da çalınan üç teli ve yuvarlak bir gövdesi bulunan dombra adındaki bir müzik aletinden esinlenilerek 1700’lü yılların sonuna doğru geliştirilmiştir. Balalayka, aslında halk şarkılarıyla birlikte tek başına çalınır. Ama son yıllarda büyük balalayka orkestraları kurulmuştur. Balalaykanın gövdesi üç köşelidir ve üç teli vardır.</p>
+          <p class="kaynak">Kaynak: <a href="https://tr.wikipedia.org/wiki/Balalayka" target="_blank" rel="noopener">Vikipedi: Balalayka</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-12">Önceki: Gusle</a><a href="#icindekiler">İçindekiler</a><a href="#eser-14">Sonraki: Karadeniz Kemençesi</a></nav>
+        </div>
+      </article>
+
+      <!-- 14 -->
+      <article class="eser" id="eser-14" aria-labelledby="eser-14-b">
+        <figure class="eser__foto"><img src="images/14-karadeniz-kemencesi.jpg" width="442" height="960" style="--en:442;--boy:960" loading="lazy" alt="İnce uzun gövdeli Karadeniz kemençesi ve yayı"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 14</p>
+          <h2 id="eser-14-b" tabindex="-1">Karadeniz Kemençesi</h2>
+          <div class="dinle" data-ses="audio/14-karadeniz-kemencesi.mp3" data-ad="Karadeniz Kemençesi"></div>
+          <h3>Karadeniz Kemençesi de neymiş?</h3>
+          <p>Karadeniz kemençesi, yüzyıllardan beri Türklerin kullandığı yaygın bir çalgı olarak bilinir. Genelde Karadeniz Bölgesi’ne has olan üç telli kemençeler farklılık gösterir. Rize’de “kaba” denilen kalın sesli dut ağacından kemençenin yapılıp çalınmasına karşın, Trabzon’da hem türkü söylenirken hem de horon oynanırken çalınan “orta” kemençe, Giresun’da ise “zil” veya “cura” adı verilen ince sesli kemençeler yapılıp kullanılır.</p>
+          <p>Dört telli kaba Karadeniz kemençelerinde ise ses aralığının 2,5 oktava kadar çıkması, o sazın büyük orkestralarda yer alması, Karadeniz dışında ayrıca evrensel boyutlara da ulaşması anlamına gelir. Her esere kemençe değiştirmeden eşlik edilebilir. Bu tip kemençeler yakın zamanda Yunanistan’da da Trabzon’dan Yunanistan’a göç eden kişiler tarafından yapılıp kullanılmaya çalışılmıştır.</p>
+          <p class="kaynak">Kaynak: <a href="https://polen.itu.edu.tr/server/api/core/bitstreams/3e0a629a-f937-4a56-8a20-34a59e33a29a/content" target="_blank" rel="noopener">İTÜ Polen akademik arşivi</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-13">Önceki: Balalayka</a><a href="#icindekiler">İçindekiler</a><a href="#eser-15">Sonraki: Santur</a></nav>
+        </div>
+      </article>
+
+      <!-- 15 -->
+      <article class="eser" id="eser-15" aria-labelledby="eser-15-b">
+        <figure class="eser__foto"><img src="images/15-santur.jpg" width="720" height="960" style="--en:720;--boy:960" loading="lazy" alt="Vitrinde yatay duran, çok telli, kırmızı çerçeveli santur"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 15</p>
+          <h2 id="eser-15-b" tabindex="-1">Santur</h2>
+          <div class="dinle" data-ses="audio/15-santur.mp3" data-ad="Santur"></div>
+          <h3>Santur da neymiş?</h3>
+          <p>Santur; Irak, İran ve Hindistan kökenli bir çalgıdır. Yaklaşık 3500 yıllık bir geçmişi olan santur, kimilerine göre Tevrat’ta bahsedilen “Psanterin” sözünden gelmedir. Santur hakkındaki bir efsaneye göre, İran’da “kadın sesine benzediği” gerekçesiyle Şah tarafından 500 yıl boyunca yasaklanan çalgının kesintisiz kullanımı, 1800 yıl önce İran çıkışlı olsa da, 3500 yıl öncesi Mezopotamya’ya dayanmaktadır.</p>
+          <p class="kaynak">Kaynak: <a href="https://tr.wikipedia.org/wiki/Santur" target="_blank" rel="noopener">Vikipedi: Santur</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-14">Önceki: Karadeniz Kemençesi</a><a href="#icindekiler">İçindekiler</a><a href="#eser-16">Sonraki: Kılkıyak</a></nav>
+        </div>
+      </article>
+
+      <!-- 16 -->
+      <article class="eser" id="eser-16" aria-labelledby="eser-16-b">
+        <figure class="eser__foto"><img src="images/16-kilkiyak.jpg" width="720" height="960" style="--en:720;--boy:960" loading="lazy" alt="Deri kaplı gövdesi ve uzun sapıyla vitrinde asılı kılkıyak"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 16</p>
+          <h2 id="eser-16-b" tabindex="-1">Kılkıyak</h2>
+          <div class="dinle" data-ses="audio/16-kilkiyak.mp3" data-ad="Kılkıyak"></div>
+          <h3>Kılkıyak da neymiş?</h3>
+          <!-- NOT: PDF'teki bu metin kılkıyağı değil zitheri anlatıyor. Doğru metinle değiştirilmeli. -->
+          <p>Zither, telleri ses tahtasıyla aynı uzunlukta olan herhangi bir telli müzik aletidir. Avrupa zitheri, üzerine 30 veya 40 bağırsak veya metal telin gerildiği düz, sığ bir ses kutusundan oluşur. Çalmaya en yakın teller, sol el tarafından durdurularak melodi notaları oluşturmak için kullanılan perdeli bir klavyenin üzerinde uzanır; bu teller sağ başparmağa takılan bir pena ile çalınır. Aynı zamanda, sağ elin parmakları, durdurulmamış kalan daha uzak tellerde bir eşlik sesi çalar. Zither, çalanın dizlerinin üzerine veya bir masaya yerleştirilir.</p>
+          <p class="kaynak">Kaynak: <a href="https://www.britannica.com/art/zither" target="_blank" rel="noopener">Britannica: Zither</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-15">Önceki: Santur</a><a href="#icindekiler">İçindekiler</a><a href="#eser-17">Sonraki: Rebap (Ayaklı Keman)</a></nav>
+        </div>
+      </article>
+
+      <!-- 17 -->
+      <article class="eser" id="eser-17" aria-labelledby="eser-17-b">
+        <figure class="eser__foto"><img src="images/17-ayakli-keman.jpg" width="672" height="884" style="--en:672;--boy:884" loading="lazy" alt="Hindistan cevizi gövdeli, ayaklı iki rebap ve yayları"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 17</p>
+          <h2 id="eser-17-b" tabindex="-1">Rebap (Ayaklı Keman) <span class="eser__koken">(Türkiye)</span></h2>
+          <div class="dinle" data-ses="audio/17-ayakli-keman.mp3" data-ad="Rebap (Ayaklı Keman)"></div>
+          <h3>Rebab da neymiş?</h3>
+          <p>Rebab, Hindistan cevizi kabuğu üzerine deri gerilerek yapılan, üç telli, telleri ve yayı at kuyruğundan, perdesiz, yaylı bir müzik aletidir. Çalgı tarihçileri kökenini Orta Asya Türkleri’nin yaylı sazı olan ıklığa dayandırır. Osmanlı döneminde, padişahın çocuklarının sünnet düğünü gibi büyük eğlenceleri konu alan eski minyatürlerde, sazendelerin arasında rebab icra edenler de göze çarpmaktadır. Rebab, yine bu eski minyatürlerde görüldüğü üzere, hanımların çok ilgi gösterdiği bir saz olması ile de ayrıca dikkati çekmektedir.</p>
+          <p class="kaynak">Kaynak: <a href="https://rebab.name/rebab/" target="_blank" rel="noopener">rebab.name/rebab</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-16">Önceki: Kılkıyak</a><a href="#icindekiler">İçindekiler</a><a href="#eser-18">Sonraki: Mey</a></nav>
+        </div>
+      </article>
+
+      <!-- 18 -->
+      <article class="eser" id="eser-18" aria-labelledby="eser-18-b">
+        <figure class="eser__foto"><img src="images/18-mey.jpg" width="1280" height="960" style="--en:1280;--boy:960" loading="lazy" alt="Vitrinde yatay duran, kamışlı ahşap mey"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 18</p>
+          <h2 id="eser-18-b" tabindex="-1">Mey</h2>
+          <div class="dinle" data-ses="audio/18-mey.mp3" data-ad="Mey"></div>
+          <h3>Mey de neymiş?</h3>
+          <p>Halk müziği çalgılarımızdan bir tanesi olan mey, bir oktavlık ses sahasına sahiptir. Halk müziğinde hem solo hem de toplu icralarda kullanılmaktadır. Evliya Çelebi mey çalgısının Asya’daki adından belban veya balban (Türkmen kamışlı düdüğü) olarak bahsetmiştir. Erik, zerdali, gül ve ceviz gibi ağaçlar kullanılarak çalgının ana gövdesi oluşturulmaktadır.</p>
+          <p>Yörelere göre perde deliklerinin değişiklik göstermesi ve perde deliklerinin kendi yöre seslerine göre açılmış olması, çalgının isminin yörelere göre değişmesine sebep olmuştur. Azerbaycan, Özbekistan ve İran’da balaban, Dağıstan’da yasti balaban, Gürcistan’da duduki, Ermenistan’da duduk, nay, Kırgızistan’da kamış, sırnay gibi farklı isimleriyle görülmektedir. Anadolu’da doğu illerinde, daha çok Erzurum, Kars, Muş, Artvin yörelerinde icra edilse de yurdumuzun diğer bölgelerinde de kullanılmaktadır.</p>
+          <p class="kaynak">Kaynak: <a href="https://www.mgu.edu.tr/calgi-egitim-bolumu-mey/" target="_blank" rel="noopener">MGÜ Çalgı Eğitimi Bölümü: Mey</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-17">Önceki: Rebap (Ayaklı Keman)</a><a href="#icindekiler">İçindekiler</a><a href="#eser-19">Sonraki: Cümbüş</a></nav>
+        </div>
+      </article>
+
+      <!-- 19 -->
+      <article class="eser" id="eser-19" aria-labelledby="eser-19-b">
+        <figure class="eser__foto"><img src="images/19-cumbus.jpg" width="960" height="720" style="--en:960;--boy:720" loading="lazy" alt="Metal gövdeli, sedef işlemeli siyah saplı cümbüş"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 19</p>
+          <h2 id="eser-19-b" tabindex="-1">Cümbüş</h2>
+          <div class="dinle" data-ses="audio/19-cumbus.mp3" data-ad="Cümbüş"></div>
+          <h3>Cümbüş de neymiş?</h3>
+          <p>Cümbüş çalgısı, Türk müziği içerisinde kullanılan bir eşlik çalgısıdır. Bu çalgının icat edildiği 1930’lu yıllarda gazino ve eğlence müziklerinde kullanılmaya başlanması ile bazı fasıl heyetlerinin yaptığı müzikal çalışmalarda da kullanımı devam etmiştir. Cümbüş, yapı olarak banjo çalgısına, akort sistemi ve klavye perdesi bakımından ud çalgısıyla benzerlik göstermektedir.</p>
+          <p>Tekne kısmı alüminyum, bakır ya da ağaç olup üst kısmı deri ya da plastik malzemeden oluşur. Sap kısmı formika veya kayın ağacından ve metal akort burgularından meydana gelir. Akort sistemi ud ile aynıdır. Ud 11 telden, cümbüş ise 12 telden olup bazı icracılar 6 tel üzerinden de icra etmektedirler.</p>
+          <p class="kaynak">Kaynak: Han, Y. (2023). Farklı müzik türlerinde cümbüş çalgısı ve icracıları. <i>Online Journal of Music Sciences</i>, 8(1).</p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-18">Önceki: Mey</a><a href="#icindekiler">İçindekiler</a><a href="#eser-20">Sonraki: Kaval</a></nav>
+        </div>
+      </article>
+
+      <!-- 20 -->
+      <article class="eser" id="eser-20" aria-labelledby="eser-20-b">
+        <figure class="eser__foto"><img src="images/20-kaval.jpg" width="800" height="600" style="--en:800;--boy:600" loading="lazy" alt="Vitrinde üst üste dizilmiş, oyma süslemeli dört kaval"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 20</p>
+          <h2 id="eser-20-b" tabindex="-1">Kaval</h2>
+          <div class="dinle" data-ses="audio/20-kaval.mp3" data-ad="Kaval"></div>
+          <h3>Kaval da neymiş?</h3>
+          <p>İnsanlık tarihinin neredeyse en eski çalgılarından olan kaval ilk çağ uygarlıklarından beri insanoğlu tarafından kullanılmaktadır. Kaval kelimesi, Türkçede içi delik ve boş şey anlamına gelen “kav” kelimesinden türemiştir. Kaval kelimesi, Anadolu Türkçesinde çoban düdük ya da kavallarının tamamını kapsadığı gibi, müzikle ilgili kavramlar dışında herhangi bir boru veya içi oyuk kamış benzeri cisimler için de kullanılır.</p>
+          <p>Arkeolojik çalışmalar sonucu elde edilen kaval ve benzeri çalgılar her ne kadar flüt olarak nitelendirilse de “çalgılar, yapı özellikleri itibari ile milletlerin kendine has kültür ve musiki sistemleri içinde” biçimlendiği için aynı temel yapıya sahip çalgının farklı coğrafyalarda farklı isimlerle anılmasını sağlamıştır. Çalgıyı ilk bulan ya da çalanlara ilişkin birçok öneriye rastlansa da çok sayıda araştırmacı, kavalın Hazar Denizi ötesinde Ural-Altay dağları arasındaki bir bölgede olabileceği konusunda birleşmektedir.</p>
+          <p class="kaynak">Kaynak: <a href="https://www.mgu.edu.tr/calgi-egitimi-bolumu-kaval/" target="_blank" rel="noopener">MGÜ Çalgı Eğitimi Bölümü: Kaval</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-19">Önceki: Cümbüş</a><a href="#icindekiler">İçindekiler</a><a href="#eser-21">Sonraki: Dede Sazı</a></nav>
+        </div>
+      </article>
+
+      <!-- 21 -->
+      <article class="eser" id="eser-21" aria-labelledby="eser-21-b">
+        <figure class="eser__foto"><img src="images/21-dede-sazi.jpg" width="960" height="720" style="--en:960;--boy:720" loading="lazy" alt="Teknesi balta ağzı gibi sivrilen dede sazı"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 21</p>
+          <h2 id="eser-21-b" tabindex="-1">Dede Sazı (Balta Sazı)</h2>
+          <div class="dinle" data-ses="audio/21-dede-sazi.mp3" data-ad="Dede Sazı"></div>
+          <h3>Dede Sazı (Balta Sazı) da neymiş?</h3>
+          <p>Dede sazı, ruzba gibi adlarla da bilinir. Teknesi alt kısmında sivrilerek bir balta ağzını andırdığı için bu ismi almıştır. Görüntüsünün yanı sıra tınısının da oldukça farklı olmasıyla diğer bağlamalardan ayrılır. Daha çok Malatya Arguvan, Kahramanmaraş Elbistan, Pazarcık, Kayseri Sarız, Gaziantep ve Sivas’taki Alevi topluluklarında kullanılır.</p>
+          <p>Gövdesi genelde ardıç, köknar veya karadut, sapı çam veya ardıç, göğüs tahtası ise çam ya da köknardır. Teknesi, dörde bölünen ağaç özel keserlerle oyularak yapılır ve diğer sazlara göre dar ve derin bir görüntüsü vardır. Saz gomalak cila ile cilalanır. Göğüs kısmına ise hiçbir şey sürülmez. Genelde kısa saplı bağlama boyunda ve 12 perdelidir. Sadece tampere sesleri verir ve si bemol 2 gibi Türk halk müziğinde kullanılan perdeler bulunmaz. Bağlama düzeninde, mızrap kullanmadan şelpe veya pençe denilen teknikle elle çalınır.</p>
+          <p class="kaynak">Kaynak: <a href="https://www.ircforumlari.net/hobiler/476112-balta-sazi-muzik-aletleri.html" target="_blank" rel="noopener">ircforumlari.net: Balta sazı</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-20">Önceki: Kaval</a><a href="#icindekiler">İçindekiler</a><a href="#eser-22">Sonraki: Ağız Komuzu</a></nav>
+        </div>
+      </article>
+
+      <!-- 22 -->
+      <article class="eser" id="eser-22" aria-labelledby="eser-22-b">
+        <figure class="eser__foto"><img src="images/22-agiz-komuzu.jpg" width="1400" height="1050" style="--en:1400;--boy:1050" loading="lazy" alt="Ahşap kılıfının yanında duran metal ağız komuzu"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 22</p>
+          <h2 id="eser-22-b" tabindex="-1">Ağız Komuzu</h2>
+          <div class="dinle" data-ses="audio/22-agiz-komuzu.mp3" data-ad="Ağız Komuzu"></div>
+          <h3>Ağız Komuzu da neymiş?</h3>
+          <p>Damboi veya ağız komuzu, çıkış yeri Asya olan, Orta Çağ’dan günümüze kadar gelmiş bir çalgı aletidir. Adını dam-dam şeklinde çıkardığı sesten alır. Metalden yapılanlar yaygın olmakla birlikte, Tibet ve Nepal gibi bölgelerde bambu veya kemikten oyma tekniğiyle üretilmiş formlar da mevcuttur.</p>
+          <p>Ağız kopuzu, bir el yardımıyla sabit tutulur; parmakla esnek dili titreştirilir. Bu titreşim ağız boşluğunda rezonansa uğrayarak farklı tınılar oluşturur. Ağız içindeki hava hacmi ve boğaz hareketleri sayesinde farklı armonikler elde edilebilir. Enstrüman melodik bir çalgıdan çok, armonik temelli tınılar üreten bir ritim ve efekt çalgısıdır.</p>
+          <p class="kaynak">Kaynaklar: <a href="https://kureansiklopedi.com/tr/detay/agiz-kopuzu-2503d" target="_blank" rel="noopener">Küre Ansiklopedi: Ağız kopuzu</a>, <a href="https://aksaray.ktb.gov.tr/TR-232501/agiz-kopuzu-sanati.html" target="_blank" rel="noopener">aksaray.ktb.gov.tr: Ağız kopuzu sanatı</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-21">Önceki: Dede Sazı</a><a href="#icindekiler">İçindekiler</a><a href="#eser-23">Sonraki: Bas Bağlama</a></nav>
+        </div>
+      </article>
+
+      <!-- 23 -->
+      <article class="eser" id="eser-23" aria-labelledby="eser-23-b">
+        <figure class="eser__foto"><img src="images/23-bas-baglama.jpg" width="600" height="800" style="--en:600;--boy:800" loading="lazy" alt="Tuğla duvarlı vitrinde duran, büyük gövdeli bas bağlama"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 23</p>
+          <h2 id="eser-23-b" tabindex="-1">Bas Bağlama</h2>
+          <div class="dinle" data-ses="audio/23-bas-baglama.mp3" data-ad="Bas Bağlama"></div>
+          <h3>Bas Bağlama da neymiş?</h3>
+          <p>Gelişen teknoloji ve elektronik müzik aletlerinin üretimiyle Türk Halk Müziği çalgılarında da yeni bir ses arayışı oluşmuş; batı müziğinde kullanılan bas sesli çalgılardan yola çıkılarak, bas sesli ve bağlama formunda çalgılar yapılmış ve kullanılmıştır. Adına “bas bağlama” denilen bu çalgı yetmişli yılların ikinci yarısından itibaren kullanılmış, gerek halk müziği topluluklarının konser etkinliklerinde gerekse de halk müziği albümlerinin stüdyo çalışmalarında sıkça kullanılır bir çalgı haline gelmiştir. İlk öncü icracıları Yavuz Top, Hikmet Taşan ve Arif Sağ’dır.</p>
+          <p class="kaynak">Kaynak: <a href="https://dergipark.org.tr/tr/pub/yegah/article/597824" target="_blank" rel="noopener">Yegâh Müzikoloji Dergisi (DergiPark)</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-22">Önceki: Ağız Komuzu</a><a href="#icindekiler">İçindekiler</a><a href="#eser-24">Sonraki: Tahtacı Semah Sazı</a></nav>
+        </div>
+      </article>
+
+      <!-- 24 -->
+      <article class="eser" id="eser-24" aria-labelledby="eser-24-b">
+        <figure class="eser__foto"><img src="images/24-tahtaci-semah-sazi.jpg" width="600" height="800" style="--en:600;--boy:800" loading="lazy" alt="Vitrinde asılı duran, ince uzun saplı tahtacı semah sazı"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 24</p>
+          <h2 id="eser-24-b" tabindex="-1">Tahtacı Semah Sazı</h2>
+          <div class="dinle" data-ses="audio/24-tahtaci-semah-sazi.mp3" data-ad="Tahtacı Semah Sazı"></div>
+          <h3>Tahtacı Semah Sazı da neymiş?</h3>
+          <!-- NOT: PDF'te bu eserin açıklaması yok. Metin eklenince aşağıdaki kutuyu değiştirin. -->
+          <p class="eser__bekliyor">Bu eserin açıklaması hazırlanıyor. Şimdilik aşağıdaki kaynaktan okuyabilirsiniz.</p>
+          <p class="kaynak">Kaynak: <a href="https://dergipark.org.tr/en/download/article-file/2580854" target="_blank" rel="noopener">DergiPark makalesi (PDF)</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-23">Önceki: Bas Bağlama</a><a href="#icindekiler">İçindekiler</a><a href="#eser-25">Sonraki: Didgeridoo</a></nav>
+        </div>
+      </article>
+
+      <!-- 25 -->
+      <article class="eser" id="eser-25" aria-labelledby="eser-25-b">
+        <figure class="eser__foto"><img src="images/25-didgeridoo.jpg" width="250" height="185" style="--en:250;--boy:185" loading="lazy" alt="Çimenlerin üzerinde yan yana duran üç didgeridoo"></figure>
+        <div class="eser__metin">
+          <p class="eser__no">Eser No: 25</p>
+          <h2 id="eser-25-b" tabindex="-1">Didgeridoo (Diciridu)</h2>
+          <div class="dinle" data-ses="audio/25-didgeridoo.mp3" data-ad="Didgeridoo"></div>
+          <h3>Didgeridoo da neymiş?</h3>
+          <p>Didgeridoo, Kuzey Avustralya’daki yerli Avustralyalılar tarafından potansiyel olarak son 1.500 yıl içinde geliştirilen ve bugünlerde hem Avustralya’da hem de dünya çapında yaygın olarak kullanılan bir rüzgâr enstrümanıdır. Bazen doğal ahşap trompet veya “drone borusu” olarak tanımlanır.</p>
+          <p>Didgeridoo’nun yaşını belirten güvenilir bir kaynak yok. Kuzey Avustralya’daki kaya sanatının arkeolojik çalışmaları, Kuzey Bölgesinin Kakadu bölgesindeki halkın, bu dönemden kalan mağara duvarları ve sığınma evlerindeki tabloların tarihlendirilmesine dayanılarak 1000 yıldan az bir süredir didgeridoo’yu kullandığını göstermektedir.</p>
+          <p class="kaynak">Kaynak: <a href="https://tr.wikipedia.org/wiki/Didgeridoo" target="_blank" rel="noopener">Vikipedi: Didgeridoo</a></p>
+          <nav class="eser__gezinti" aria-label="Eserler arasında gezin"><a href="#eser-24">Önceki: Tahtacı Semah Sazı</a><a href="#icindekiler">İçindekiler</a></nav>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="alt" id="iletisim">
+    <div class="kap alt__ic">
+      <div>
+        <h2>Bornova Etnografya Müzesi</h2>
+        <address>
+          Erzene, Fevzi Çakmak Cd. No:33<br>
+          35040 Bornova/İzmir<br>
+          <a href="tel:+902323424878">(0232) 342 48 78</a>
+        </address>
+      </div>
+      <p><a href="#">Başa dön</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
